@@ -82,7 +82,7 @@ for col, color, lab in (("observed_m3s", "#000000", "observed"),
     ax.plot(h["date"], h[col], color=color, lw=1.1, label=lab)
 ax.set_xlabel("date"); ax.set_ylabel("discharge (m3/s)")
 ax.legend(frameon=False, fontsize=8)
-ax.set_title(f"(d) hydrograph — gauge {gauge}", fontsize=12, loc="left", pad=6)
+ax.set_title(f"(d) hydrograph - gauge {gauge}", fontsize=12, loc="left", pad=6)
 
 # (e) spatial map ----------------------------------------------------------
 ax = fig.add_subplot(gs[1, 1])
