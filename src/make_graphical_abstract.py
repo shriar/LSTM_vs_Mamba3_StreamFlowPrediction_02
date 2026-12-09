@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import base64
 import sys
 from pathlib import Path
 
@@ -17,7 +16,17 @@ from paths import FIGURES_DIR, PROJECT_ROOT  # noqa: E402
 
 apply_house_style()
 PAPER = FIGURES_DIR / "paper"
-WRITING = PROJECT_ROOT.parent / "Writing" / "Jounal_Writting_latex"
+DEFAULT_OUT = (PROJECT_ROOT.parent / "Writing" / "International Journal of Forecasting"
+               / "04_Submission_Files")
+WRITING = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUT
+WRITING.mkdir(parents=True, exist_ok=True)
+
+# The banner carries the manuscript title, so it has to change when the title does.
+# Override with a second argument when building for a package with a different title.
+TITLE = ("Choosing a sequence model for conditional daily streamflow forecasting: "
+         "a controlled comparison of Mamba-3 and LSTM across 671 basins")
+if len(sys.argv) > 2:
+    TITLE = sys.argv[2]
 
 fig = plt.figure(figsize=(20, 8), constrained_layout=True)
 gs = fig.add_gridspec(2, 3, height_ratios=[1, 1])
@@ -97,22 +106,10 @@ ax.bar(x + 0.2, piv["Mamba"], width=0.4, color=COLOR_MAMBA, label="Mamba-3")
 ax.set_xticks(x, piv.index, rotation=0); ax.set_ylabel("median NSE")
 ax.legend(frameon=False, fontsize=8); label(ax, "(f) seasonal NSE")
 
-fig.suptitle("Gated recurrence versus selective state-space mixing at one-year lookback — 671 CAMELS basins, matched 40-dim wiring, matched tuning",
-             fontsize=15)
+fig.suptitle(TITLE, fontsize=16)
 png = WRITING / "graphical_abstract.png"
-svg = WRITING / "graphical_abstract.svg"
-fig.savefig(png, dpi=200, bbox_inches="tight")
-fig.savefig(svg, bbox_inches="tight")
+pdf = WRITING / "graphical_abstract.pdf"
+fig.savefig(png, dpi=300, bbox_inches="tight")
+fig.savefig(pdf, bbox_inches="tight")
 plt.close(fig)
-
-b64 = base64.b64encode(png.read_bytes()).decode("ascii")
-html = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Graphical abstract</title>
-<style>body{{margin:0;background:#fff;font-family:Georgia,serif}}img{{width:100%;height:auto}}</style>
-</head><body>
-<img alt="Graphical abstract: six panels comparing Mamba-3 and a CuDNN LSTM on 671 CAMELS basins under a shared input wiring and a matched tuning budget. LSTM scores higher at all three tiers." src="data:image/png;base64,{b64}">
-</body></html>
-"""
-(WRITING / "graphical_abstract.html").write_text(html, encoding="utf-8")
-print("wrote", png, svg, "and html")
+print("wrote", png, pdf)

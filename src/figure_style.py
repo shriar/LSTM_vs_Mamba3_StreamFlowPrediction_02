@@ -13,12 +13,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # Model identity colours: identical in every figure and the abstract.
-COLOR_LSTM = "#1B6CA8"
-COLOR_MAMBA = "#C25B1E"
-COLOR_OBS = "#000000"
+COLOR_LSTM = "#1B7F79"   # Deep emerald teal (colorblind-safe)
+COLOR_MAMBA = "#A23B6C"  # Rich berry plum (colorblind-safe)
+COLOR_OBS = "#24292E"    # Deep slate charcoal
 COLOR_PRCP = "#7FB0C9"
 COLOR_BEST = "#6A3D9A"
-COLOR_GREY = "#8A8A8A"
+COLOR_GREY = "#7B848C"
 
 MODEL_COLORS = {"lstm": COLOR_LSTM, "mamba3": COLOR_MAMBA}
 

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from paths import FIGURES_DIR, PROJECT_ROOT  # noqa: E402
 
-TARGET = PROJECT_ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source" / "figures" / "results"
+TARGET = PROJECT_ROOT.parent / "Writing" / "Environmental Modelling & Software" / "05_LaTeX_Source" / "figures" / "results"
 SOURCES = (FIGURES_DIR / "paper",)
 STATIC = {"fig01_camels_conus_hydroclimatic_4panel", "fig02a_lstm_architecture",
           "fig02b_mamba_architecture"}

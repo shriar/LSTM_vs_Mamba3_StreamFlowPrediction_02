@@ -67,6 +67,13 @@ PROJECT_ROOT = SRC_DIR.parent
 PATIENCE = 10
 MIN_DELTA = 0.0
 
+# Optional hard cap on this process's CUDA allocator.  Set
+# PYTORCH_CUDA_MEM_FRACTION (0-1) on small-memory GPUs so an oversized run
+# raises a clean OOM instead of exhausting the display driver.
+_mem_fraction = os.environ.get("PYTORCH_CUDA_MEM_FRACTION")
+if _mem_fraction and torch.cuda.is_available():
+    torch.cuda.set_per_process_memory_fraction(float(_mem_fraction))
+
 # argv of the current programmatic invocation, when ``main`` was called with one
 # instead of the process having been launched as a script.
 _RAW_ARGV: "list[str] | None" = None

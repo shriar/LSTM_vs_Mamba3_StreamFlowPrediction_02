@@ -75,7 +75,7 @@ arrow(ax, 0.37, 0.70, 0.46, 0.60)
 arrow(ax, 0.37, 0.42, 0.46, 0.50)
 arrow(ax, 0.66, 0.56, 0.75, 0.56)
 
-out = PROJECT_ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source" / "figures" / "fig02b_mamba_architecture.png"
+out = PROJECT_ROOT.parent / "Writing" / "Environmental Modelling & Software" / "05_LaTeX_Source" / "figures" / "fig02b_mamba_architecture.png"
 out.parent.mkdir(parents=True, exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches="tight")
 fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight")

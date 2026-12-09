@@ -55,7 +55,7 @@ HEADLINE_DEPTH = {"lstm": 1, "mamba3": 3}
 SEEDS_BY_DEPTH = {5: [1, 2, 3, 4, 5], 2: [1, 2]}
 # measured 671-basin epoch medians (s) from C1a/C1b/C1c logs.
 EPOCH_SECONDS = {
-    1: (28.9, 32.7),
+    1: (28.9, 32.9),
     2: (29.1, 55.6),
     3: (45.0, 186.6),
 }

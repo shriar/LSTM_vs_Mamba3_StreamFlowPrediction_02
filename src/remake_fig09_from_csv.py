@@ -10,6 +10,7 @@ colon, and drops the r/beta/gamma suffix (the caption only promises NSE and KGE)
 from __future__ import annotations
 
 import pathlib
+import sys
 
 import matplotlib
 
@@ -18,12 +19,11 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / "Writing" / "Submission_WRR" / "05_LaTeX_Source" / "figures" / "results"
+FIG_DIR = ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results"
 CSV = FIG_DIR / "fig09_hydrographs_data.csv"
 
-COLOR_OBS = "#333333"
-COLOR_LSTM = "#1B6CA8"
-COLOR_MAMBA = "#C25B1E"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from figure_style import COLOR_LSTM, COLOR_MAMBA, COLOR_OBS, apply_house_style  # noqa: E402
 
 plt.rcParams.update(
     {

@@ -37,7 +37,7 @@ from d4_inventory import scan  # noqa: E402
 from figure_source import EXPECTED_SPLIT_SHA, cell_for, check_split  # noqa: E402
 from paths import FIGURES_DIR, PROJECT_ROOT  # noqa: E402
 
-WRITING = PROJECT_ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source"
+WRITING = PROJECT_ROOT.parent / "Writing" / "_archive" / "Environmental Modelling & Software" / "05_LaTeX_Source"
 FIGURES_DIR_MANUSCRIPT = WRITING / "figures"
 STAGING = PROJECT_ROOT / ".figure_staging"
 GENERATED_DIRS = (FIGURES_DIR / "paper",)

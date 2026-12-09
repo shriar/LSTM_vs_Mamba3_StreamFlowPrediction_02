@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WRITING = ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source"
+WRITING = ROOT.parent / "Writing" / "_archive" / "Submission_WRR_2026-11-12" / "05_LaTeX_Source"
 TEX = WRITING / "Manuscript_AGU.tex"
 OUT = ROOT.parent / "Writing" / "agu_figure_table_audit.md"
 
@@ -107,7 +107,7 @@ def main() -> int:
     lines = [
         "# AGU figure/table audit — WRR submission",
         "",
-        f"Manuscript: `Writing/Submission_WRR/05_LaTeX_Source/Manuscript_AGU.tex` · sections scanned: {len(files)}",
+        f"Manuscript: `Writing/_archive/Submission_WRR_2026-11-12/05_LaTeX_Source/Manuscript_AGU.tex` · sections scanned: {len(files)}",
         "",
         f"- figures: **{n_fig}** · tables: **{n_tab}** · display elements: **{n_fig + n_tab}**",
         f"- body words (approx., floats and references removed): **{words:,}**",

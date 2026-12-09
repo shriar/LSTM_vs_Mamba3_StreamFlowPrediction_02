@@ -20,7 +20,7 @@ if str(SRC_DIR) not in sys.path:
 
 from paths import PROJECT_ROOT, RESULTS_DIR  # noqa: E402
 
-SECTIONS = PROJECT_ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source" / "sections"
+SECTIONS = PROJECT_ROOT.parent / "Writing" / "_archive" / "Environmental Modelling & Software" / "05_LaTeX_Source" / "sections"
 OUTPUT = PROJECT_ROOT.parent / "D4_INVENTORY.csv"
 
 INCLUDEGRAPHICS = re.compile(r"\\includegraphics(?:\[[^\]]*\])?\{(?P<file>[^}]+)\}")

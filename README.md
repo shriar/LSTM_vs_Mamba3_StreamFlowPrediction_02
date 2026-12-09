@@ -1,6 +1,6 @@
 # CAMELS daily streamflow benchmark: Mamba-3 vs CuDNN LSTM
 
-Code for the manuscript *Who remembers the rain? A matched benchmark of Mamba-3 and LSTM for daily streamflow*.
+Code for the manuscript *A controlled protocol for comparing sequence models on daily streamflow: Mamba-3 against LSTM on 671 basins*.
 
 This repository contains the training, evaluation, tuning and analysis code. It does **not** contain the CAMELS data, model checkpoints, or run outputs.
 
@@ -93,9 +93,9 @@ The LSTM is bitwise reproducible on one machine for a fixed seed. Mamba-3 is not
 
 If you use this code, cite the manuscript:
 
-> Md. Shahriar. *Who remembers the rain? A matched benchmark of Mamba-3 and LSTM for daily streamflow*. Water Resources Research (submitted).
+> Md. Shahriar. *A controlled protocol for comparing sequence models on daily streamflow: Mamba-3 against LSTM on 671 basins*. Submitted to Computers & Geosciences.
 
-Repository URL: to be added after the public release.
+Repository URL: https://github.com/shriar/LSTM_vs_Mamba3_StreamFlowPrediction_02
 
 ## License
 

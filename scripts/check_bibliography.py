@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-WRITING = ROOT.parent / "Writing" / "Submission_WRR" / "05_LaTeX_Source"
+WRITING = ROOT.parent / "Writing" / "_archive" / "Environmental Modelling & Software" / "05_LaTeX_Source"
 BIB = WRITING / "references.bib"
-TEX_FILES = list((WRITING / "sections").glob("*.tex")) + [WRITING / "Manuscript_AGU.tex"]
+TEX_FILES = list((WRITING / "sections").glob("*.tex")) + [WRITING / "Manuscript_EMS.tex"]
 OUT = ROOT.parent / "Writing" / "bibliography_check.md"
 
 ENTRY = re.compile(r"@(?P<type>\w+)\{(?P<key>[^,]+),(?P<body>.*?)\n\}", re.S)
