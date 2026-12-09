@@ -36,19 +36,27 @@ def label(ax, text):
     ax.set_title(text, fontsize=12, loc="left", pad=6)
 
 
-# (a) parameter scaling ----------------------------------------------------
+# (a) parameter scaling: validation-best depth per tier (Results, capacity) -
 ax = fig.add_subplot(gs[0, 0])
 d = pd.read_csv(PAPER / "fig04_param_scaling_all_layers_data.csv")
-styles = {1: ("o", "-"), 2: ("s", "--"), 3: ("^", ":")}
+best_depth = {("LSTM", 1): 3, ("LSTM", 2): 2, ("LSTM", 3): 1,
+              ("Mamba-3", 1): 3, ("Mamba-3", 2): 3, ("Mamba-3", 3): 3}
 for model, color in (("LSTM", COLOR_LSTM), ("Mamba-3", COLOR_MAMBA)):
-    for depth in (1, 2, 3):
-        s = d[(d.model == model) & (d.depth == depth)].groupby("tier").agg(
-            params=("params", "first"), nse=("median_nse", "mean")).reset_index()
-        marker, ls = styles[depth]
-        ax.plot(s.params, s.nse, marker=marker, ls=ls, color=color, ms=5,
-                label=f"{model} {depth}L")
+    pts = []
+    for tier in (1, 2, 3):
+        s = d[(d.model == model) & (d.tier == tier)
+              & (d.depth == best_depth[(model, tier)])]
+        pts.append((float(s.params.iloc[0]), float(s.median_nse.mean()),
+                    best_depth[(model, tier)]))
+    pts.sort()
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], "o-", color=color,
+            lw=2, ms=6, label=f"{model} best depth")
+    for x, y, dep in pts:
+        ax.annotate(f"{dep}L", (x, y), textcoords="offset points",
+                    xytext=(0, 8), ha="center", fontsize=8, color=color)
 ax.set_xscale("log"); ax.set_xlabel("parameters"); ax.set_ylabel("median test NSE")
-ax.legend(fontsize=7, ncol=2, frameon=False); label(ax, "(a) capacity ladder")
+ax.set_ylim(0.69, 0.75)
+ax.legend(fontsize=8, frameon=False); label(ax, "(a) best-depth capacity ladder")
 
 # (b) ECDF NSE -------------------------------------------------------------
 ax = fig.add_subplot(gs[0, 1])
