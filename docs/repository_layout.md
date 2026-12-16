@@ -5,9 +5,11 @@
 ├── README.md
 ├── CITATION.cff
 ├── LICENSE
+├── pyproject.toml
 ├── requirements.txt
 ├── docs/
 ├── data/
+│   ├── README.md
 │   ├── split.json
 │   ├── manifest.json
 │   ├── gauge_ids.csv
@@ -19,46 +21,50 @@
 │   ├── mamba3.json
 │   ├── eval_manifest.json
 │   └── sweeps/
-├── scripts/
-│   ├── aggregate_seed_table.py
-│   └── aggregate_mechanism.py
 ├── src/
+│   └── streamflow_benchmark/
+│       ├── core/
+│       ├── models/
+│       ├── workflow/
+│       ├── analysis/
+│       └── figures/
 └── tests/
 ```
 
-## `src/` module groups
+## Package modules
 
-**Data and configuration**
+### `streamflow_benchmark.core`
 
 - `paths.py` — repository-relative path definitions
 - `constants.py` — forcing and 35 static-attribute definitions
 - `config.py` — experiment configuration defaults
 - `data_utils.py` — CAMELS download, preprocessing, split and scaling
 
-**Models and training**
+### `streamflow_benchmark.models`
 
 - `CudnnLstmModel.py` — CuDNN LSTM wrapper
 - `mamba_model.py` — Mamba-1/2/3 streamflow model
 - `training.py`, `evaluation.py`, `inference.py` — training loops and scoring helpers
+
+### `streamflow_benchmark.workflow`
+
 - `train_val.py` — training-only entry point (never opens the test split)
 - `hpo.py` — validation-only HPO driver
 - `run_all_tiers.py` — batch training runner
-
-**Test evaluation**
-
 - `eval_test.py` — the only entry point allowed to open the test slice
 - `run_test_all.py` — walks cells registered in `recipes/eval_manifest.json`
+- `mechanism_extract.py`, `effective_capacity.py` — diagnostics and capacity accounting
 
-**Statistics and analysis**
+### `streamflow_benchmark.analysis`
 
 - `stats_multiseed.py` — seed aggregation, bootstrap CIs and TOST
 - `sign_test_lstm_vs_mamba.py` — paired sign, Wilcoxon and blocked permutation tests
 - `analyze_basin_controls.py`, `analyze_hpo.py`, `analyze_hydrology_cross.py`
-- `mechanism_extract.py`, `effective_capacity.py`
 - `audit_kge.py`, `audit_zero_flow.py`
 - `figure_source.py` — resolves manifest cells to run/test artefacts
+- `aggregate_seed_table.py`, `aggregate_mechanism.py` — aggregation helpers
 
-**Figures and tables**
+### `streamflow_benchmark.figures`
 
 - `figure_style.py`, `make_figures.py`, `plot_figures.py`
 - `make_tables.py`, `make_architecture_fig.py`, `make_graphical_abstract.py`

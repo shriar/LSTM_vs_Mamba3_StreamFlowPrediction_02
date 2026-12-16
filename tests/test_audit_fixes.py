@@ -9,13 +9,13 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-for extra in (ROOT / "src", ROOT / "scripts"):
+for extra in (ROOT / "src",):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
-from config import ExperimentConfig  # noqa: E402
-from figure_source import cell_for  # noqa: E402
-from figure_source import model_params  # noqa: E402
+from streamflow_benchmark.core.config import ExperimentConfig  # noqa: E402
+from streamflow_benchmark.analysis.figure_source import cell_for  # noqa: E402
+from streamflow_benchmark.analysis.figure_source import model_params  # noqa: E402
 
 
 class ConfigDefaultsTest(unittest.TestCase):

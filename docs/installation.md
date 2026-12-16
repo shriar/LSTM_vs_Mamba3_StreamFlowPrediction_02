@@ -24,16 +24,21 @@ pip install -r requirements.txt
 
 # HydroDL (MHPI) supplies the CuDNN LSTM wrapper and is not on PyPI:
 pip install git+https://github.com/mhpi/hydroDL.git
+
+# Install the local package in editable mode:
+pip install -e .
 ```
+
+Without an editable install, prefix commands with `PYTHONPATH=src`.
 
 `mamba-ssm` and `causal-conv1d` are needed only for Mamba-3 runs. The data build and
 the statistical/table utilities use only numpy, pandas, scipy and matplotlib.
 
 ## Notes
 
-- Run commands from the repository root. `src/paths.py` resolves all data, output and
-  results directories relative to the repository root, independent of the current
-  working directory.
+- Run commands from the repository root. `streamflow_benchmark.core.paths` resolves all
+  data, output and results directories relative to the repository root, independent of
+  the current working directory.
 - A CUDA-capable GPU is required for training and for the CUDA-gated tests. CPU-only
   environments can still run the data build, the statistical analyses and the
   table/figure scripts that read completed result CSVs.

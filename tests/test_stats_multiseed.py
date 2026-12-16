@@ -18,8 +18,8 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import stats_multiseed as sm  # noqa: E402
-from sign_test_lstm_vs_mamba import blocked_permutation_p  # noqa: E402
+import streamflow_benchmark.analysis.stats_multiseed as sm  # noqa: E402
+from streamflow_benchmark.analysis.sign_test_lstm_vs_mamba import blocked_permutation_p  # noqa: E402
 
 
 class SeedAggregateTest(unittest.TestCase):

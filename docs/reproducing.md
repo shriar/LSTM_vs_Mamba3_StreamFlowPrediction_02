@@ -9,10 +9,10 @@ All commands are run from the repository root after installing the environment
    grid on a 150-basin subset (`recipes/sweeps/matched.json`). The locked recipes are
    `recipes/lstm.json` and `recipes/mamba3.json`.
 2. **Training ladder.** Three capacity tiers crossed with three depths give nine
-   matched pairs. `run_all_tiers.py` launches one `train_val.py` subprocess per cell;
-   `train_val.py` never opens the test split.
-3. **Test evaluation.** `run_test_all.py` walks the pre-registered cells in
-   `recipes/eval_manifest.json` and calls `eval_test.py` once per cell. Test scores are
+   matched pairs. `run_all_tiers` launches one `train_val` process per cell;
+   `train_val` never opens the test split.
+3. **Test evaluation.** `run_test_all` walks the pre-registered cells in
+   `recipes/eval_manifest.json` and calls `eval_test` once per cell. Test scores are
    not used for any model selection.
 4. **Statistics and figures.** Seed aggregation, bootstrap intervals, equivalence tests
    and figure/table generation read the per-cell outputs.
@@ -21,43 +21,44 @@ All commands are run from the repository root after installing the environment
 
 ```bash
 # Build the data and split (see docs/data.md)
-python src/data_utils.py --build
-python src/data_utils.py --split
+python -m streamflow_benchmark.core.data_utils --build
+python -m streamflow_benchmark.core.data_utils --split
 
 # Train one cell
-python src/train_val.py --model lstm --tier 1 --depth 1 --epochs 60 --seed 1 \
-    --config recipes/lstm.json
+python -m streamflow_benchmark.workflow.train_val --model lstm --tier 1 --depth 1 \
+    --epochs 60 --seed 1 --config recipes/lstm.json
 
 # Train a depth/tier ladder (dry-run first to inspect the queue)
-python src/run_all_tiers.py --dry-run --tiers 1 --lstm-layers 1 --mamba-layers 3 --seeds 1
+python -m streamflow_benchmark.workflow.run_all_tiers --dry-run --tiers 1 \
+    --lstm-layers 1 --mamba-layers 3 --seeds 1
 
 # Validation-only HPO driver
-python src/hpo.py recipes/sweeps/matched.json --dry-run
+python -m streamflow_benchmark.workflow.hpo recipes/sweeps/matched.json --dry-run
 
 # Evaluate all pre-registered test cells (dry-run first)
-python src/run_test_all.py --dry-run
-python src/run_test_all.py
+python -m streamflow_benchmark.workflow.run_test_all --dry-run
+python -m streamflow_benchmark.workflow.run_test_all
 
 # Seed aggregation and statistics
-python src/stats_multiseed.py
+python -m streamflow_benchmark.analysis.stats_multiseed
 
 # LaTeX table fragments (written to results/tables/)
-python src/make_tables.py
+python -m streamflow_benchmark.figures.make_tables
 
 # Figures (written to figures/)
-python src/make_figures.py
-python src/plot_figures.py
+python -m streamflow_benchmark.figures.make_figures
+python -m streamflow_benchmark.figures.plot_figures
 ```
 
 ## Analysis modules
 
-- `src/analyze_basin_controls.py` — basin controls on the Tier-1 skill gap
-- `src/analyze_hpo.py` — HPO draw and sensitivity summaries
-- `src/analyze_hydrology_cross.py` — cross-analysis of basin controls and error signatures
-- `src/mechanism_extract.py` — validation-slice state and water-balance diagnostics
-- `src/effective_capacity.py` — parameter, state-size, FLOP and runtime accounting
-- `src/audit_kge.py`, `src/audit_zero_flow.py` — metric implementation checks
-- `scripts/aggregate_seed_table.py`, `scripts/aggregate_mechanism.py` — aggregation helpers
+- `streamflow_benchmark.analysis.analyze_basin_controls` — basin controls on the Tier-1 skill gap
+- `streamflow_benchmark.analysis.analyze_hpo` — HPO draw and sensitivity summaries
+- `streamflow_benchmark.analysis.analyze_hydrology_cross` — cross-analysis of basin controls and error signatures
+- `streamflow_benchmark.workflow.mechanism_extract` — validation-slice state and water-balance diagnostics
+- `streamflow_benchmark.workflow.effective_capacity` — parameter, state-size, FLOP and runtime accounting
+- `streamflow_benchmark.analysis.audit_kge`, `streamflow_benchmark.analysis.audit_zero_flow` — metric implementation checks
+- `streamflow_benchmark.analysis.aggregate_seed_table`, `streamflow_benchmark.analysis.aggregate_mechanism` — aggregation helpers
 
 ## Outputs
 

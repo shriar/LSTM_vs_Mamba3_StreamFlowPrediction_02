@@ -16,7 +16,7 @@ _SRC = _P(__file__).resolve().parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from figure_source import (
+from streamflow_benchmark.analysis.figure_source import (
     EXPECTED_SPLIT_SHA,
     cell_for,
     learning_curves,

@@ -14,8 +14,8 @@ import numpy as np
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import hpo  # noqa: E402
-from paths import PROJECT_ROOT  # noqa: E402
+import streamflow_benchmark.workflow.hpo as hpo  # noqa: E402
+from streamflow_benchmark.core.paths import PROJECT_ROOT  # noqa: E402
 
 MATCHED = PROJECT_ROOT / "recipes" / "sweeps" / "matched.json"
 SENSITIVITY = PROJECT_ROOT / "recipes" / "sweeps" / "sensitivity.json"

@@ -19,7 +19,7 @@ SRC = Path(__file__).resolve().parent.parent / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import mechanism_extract as me  # noqa: E402
+import streamflow_benchmark.workflow.mechanism_extract as me  # noqa: E402
 
 
 class SelectBasinsTest(unittest.TestCase):
@@ -106,7 +106,7 @@ class MassBalanceTest(unittest.TestCase):
 @unittest.skipUnless(torch.cuda.is_available(), "needs the CUDA LSTM kernels")
 class ReplayOrderTest(unittest.TestCase):
     def test_ifgo_reproduces_cudnn(self):
-        from CudnnLstmModel import CudnnLstmModel
+        from streamflow_benchmark.models.CudnnLstmModel import CudnnLstmModel
 
         torch.manual_seed(0)
         dev = torch.device("cuda")

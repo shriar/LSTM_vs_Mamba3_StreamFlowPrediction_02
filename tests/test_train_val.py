@@ -21,9 +21,9 @@ import numpy as np
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import train_val  # noqa: E402
-from config import ExperimentConfig  # noqa: E402
-from data_utils import (  # noqa: E402
+import streamflow_benchmark.workflow.train_val as train_val  # noqa: E402
+from streamflow_benchmark.core.config import ExperimentConfig  # noqa: E402
+from streamflow_benchmark.core.data_utils import (  # noqa: E402
     PREPROCESSED_DIR,
     SPLIT_PATH,
     fit_scaler,
@@ -90,7 +90,7 @@ class TestScalerCutoff(unittest.TestCase):
         x = np.load(PREPROCESSED_DIR / "x.npy")
         y = np.load(PREPROCESSED_DIR / "y.npy")
         c = np.load(PREPROCESSED_DIR / "c.npy")
-        from data_utils import _date_axis
+        from streamflow_benchmark.core.data_utils import _date_axis
 
         with self.assertRaises(ValueError):
             fit_scaler(x, y, c, _date_axis(), train_only=False)

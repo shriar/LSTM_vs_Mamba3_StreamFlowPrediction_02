@@ -17,7 +17,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import effective_capacity as ec  # noqa: E402
+import streamflow_benchmark.workflow.effective_capacity as ec  # noqa: E402
 
 
 class HeadlineLstmArithmetic(unittest.TestCase):
@@ -65,7 +65,7 @@ class SplitGuard(unittest.TestCase):
     def test_profiler_cannot_open_the_test_split(self):
         import re
 
-        source = (SRC / "effective_capacity.py").read_text(encoding="utf-8")
+        source = (SRC / "streamflow_benchmark" / "workflow" / "effective_capacity.py").read_text(encoding="utf-8")
         # The docstring may mention the name; the code may not import it, and
         # nothing here may reach the split loader that takes allow_test.
         self.assertNotRegex(source, r"(?m)^\s*(from|import)\s+eval_test")

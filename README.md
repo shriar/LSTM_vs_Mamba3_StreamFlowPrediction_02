@@ -18,8 +18,11 @@ checkpoints or run outputs; those are rebuilt with the steps below.
 
 | Path | Contents |
 |---|---|
-| `src/` | data preparation, models, training, evaluation, analysis and figures |
-| `scripts/` | aggregation helpers for seed tables and mechanism records |
+| `src/streamflow_benchmark/core/` | paths, configuration, constants, data download and preprocessing |
+| `src/streamflow_benchmark/models/` | LSTM and Mamba-3 models, training and inference helpers |
+| `src/streamflow_benchmark/workflow/` | train, tune, test-evaluate and analysis entry points |
+| `src/streamflow_benchmark/analysis/` | statistics, significance tests, diagnostics and aggregation |
+| `src/streamflow_benchmark/figures/` | paper figures, graphical abstract, architecture drawing and tables |
 | `recipes/` | locked model recipes, HPO grids and the evaluation manifest |
 | `tests/` | unit and provenance checks |
 | `data/` | tracked split specification, gauge list and input metadata |
@@ -32,26 +35,27 @@ checkpoints or run outputs; those are rebuilt with the steps below.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install git+https://github.com/mhpi/hydroDL.git
+pip install -e .
 
 # 2. Data: download CAMELS v1.2 and build the fixed 15/4/15 split
-python src/data_utils.py --build
-python src/data_utils.py --split
+python -m streamflow_benchmark.core.data_utils --build
+python -m streamflow_benchmark.core.data_utils --split
 
 # 3. Train one cell (validation scored every epoch; test split never opened)
-python src/train_val.py --model lstm --tier 1 --depth 1 --epochs 60 --seed 1 \
-    --config recipes/lstm.json
+python -m streamflow_benchmark.workflow.train_val --model lstm --tier 1 --depth 1 \
+    --epochs 60 --seed 1 --config recipes/lstm.json
 
 # 4. Validation-only tuning driver (optional example)
-python src/hpo.py recipes/sweeps/matched.json --dry-run
+python -m streamflow_benchmark.workflow.hpo recipes/sweeps/matched.json --dry-run
 
 # 5. Evaluate the pre-registered test cells once
-python src/run_test_all.py --dry-run
-python src/run_test_all.py
+python -m streamflow_benchmark.workflow.run_test_all --dry-run
+python -m streamflow_benchmark.workflow.run_test_all
 
 # 6. Paper statistics, tables and figures
-python src/stats_multiseed.py
-python src/make_tables.py
-python src/make_figures.py
+python -m streamflow_benchmark.analysis.stats_multiseed
+python -m streamflow_benchmark.figures.make_tables
+python -m streamflow_benchmark.figures.make_figures
 ```
 
 The split is fixed by the SHA-256 digest in `data/split.json`:

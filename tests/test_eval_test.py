@@ -13,11 +13,11 @@ import numpy as np
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import eval_test  # noqa: E402
-import run_all_tiers  # noqa: E402
-import run_test_all  # noqa: E402
-import train_val  # noqa: E402
-from paths import PROJECT_ROOT  # noqa: E402
+import streamflow_benchmark.workflow.eval_test as eval_test  # noqa: E402
+import streamflow_benchmark.workflow.run_all_tiers as run_all_tiers  # noqa: E402
+import streamflow_benchmark.workflow.run_test_all as run_test_all  # noqa: E402
+import streamflow_benchmark.workflow.train_val as train_val  # noqa: E402
+from streamflow_benchmark.core.paths import PROJECT_ROOT  # noqa: E402
 
 SPLIT_SHA = "9efbe60e790965f203b037d7e630828f7fe36285d4c86ee5c3ddbd93ec13cc58"
 FULL_RUN = PROJECT_ROOT / (
@@ -329,7 +329,7 @@ class TestTrackedRecipes(unittest.TestCase):
 class TestRunnerBoundaries(unittest.TestCase):
     def test_training_runner_has_no_test_or_eval_code(self):
         source = Path(run_all_tiers.__file__).read_text(encoding="utf-8")
-        self.assertIn("train_val.py", source)
+        self.assertIn("streamflow_benchmark.workflow.train_val", source)
         for forbidden in (
             "import torch",
             "from data_utils",
@@ -349,9 +349,9 @@ class TestRunnerBoundaries(unittest.TestCase):
         queue = run_all_tiers.build_queue(args)
         self.assertEqual(len(queue), 4)
         for command in queue:
-            self.assertIn("train_val.py", command[1])
+            self.assertEqual(command[1:3], ["-m", "streamflow_benchmark.workflow.train_val"])
             self.assertIn("lstm", command)
-            self.assertNotIn("eval_test.py", command)
+            self.assertNotIn("eval_test", " ".join(command))
 
     def test_test_runner_dry_run_walks_the_manifest(self):
         with tempfile.TemporaryDirectory() as td:
@@ -389,7 +389,7 @@ class TestRunnerBoundaries(unittest.TestCase):
             text = stdout.getvalue()
             self.assertEqual(code, 0)
             self.assertIn("2 pre-registered", text)
-            self.assertEqual(text.count("eval_test.py"), 2)
+            self.assertEqual(text.count("streamflow_benchmark.workflow.eval_test"), 2)
 
 
 if __name__ == "__main__":

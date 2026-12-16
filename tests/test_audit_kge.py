@@ -17,7 +17,7 @@ import numpy as np
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import audit_kge  # noqa: E402
+import streamflow_benchmark.analysis.audit_kge as audit_kge  # noqa: E402
 
 
 class AuditKge(unittest.TestCase):

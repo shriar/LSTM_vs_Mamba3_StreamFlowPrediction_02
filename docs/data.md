@@ -27,8 +27,8 @@ listed in `.gitignore`.
 ## Building the dataset
 
 ```bash
-python src/data_utils.py --build
-python src/data_utils.py --split
+python -m streamflow_benchmark.core.data_utils --build
+python -m streamflow_benchmark.core.data_utils --split
 ```
 
 - `--build` downloads and verifies the CAMELS v1.2 archive and attribute tables, extracts

@@ -12,9 +12,9 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-import train_val  # noqa: E402
-from config import ExperimentConfig  # noqa: E402
-from paths import PROJECT_ROOT  # noqa: E402
+import streamflow_benchmark.workflow.train_val as train_val  # noqa: E402
+from streamflow_benchmark.core.config import ExperimentConfig  # noqa: E402
+from streamflow_benchmark.core.paths import PROJECT_ROOT  # noqa: E402
 
 
 class TestCanonicalHash(unittest.TestCase):
@@ -58,7 +58,7 @@ class TestCommandSanitising(unittest.TestCase):
         argv = sys.argv
         try:
             sys.argv = [
-                str(PROJECT_ROOT / "src" / "train_val.py"),
+                str(PROJECT_ROOT / "src" / "streamflow_benchmark" / "workflow" / "train_val.py"),
                 "--config", str(PROJECT_ROOT / "recipes" / "g1.json"),
                 "--output-dir", "/home/somebody/private/run",
             ]
@@ -67,7 +67,7 @@ class TestCommandSanitising(unittest.TestCase):
             sys.argv = argv
         self.assertTrue(text.startswith("python "))
         self.assertNotIn("/home/", text)
-        self.assertIn("src/train_val.py", text)
+        self.assertIn("src/streamflow_benchmark/workflow/train_val.py", text)
         self.assertIn("recipes/g1.json", text)
         self.assertIn("<external>/run", text)
 

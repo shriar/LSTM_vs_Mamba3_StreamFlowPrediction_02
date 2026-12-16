@@ -9,11 +9,11 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-for extra in (ROOT / "src", ROOT / "scripts"):
+for extra in (ROOT / "src",):
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
-import aggregate_mechanism as am  # noqa: E402
+import streamflow_benchmark.analysis.aggregate_mechanism as am  # noqa: E402
 
 
 class SummariseTest(unittest.TestCase):

@@ -1,7 +1,7 @@
 # Tracked data files
 
 These small files define the benchmark inputs and provenance; large CAMELS archives and
-preprocessed arrays are not tracked and are rebuilt with `python src/data_utils.py --build`
+preprocessed arrays are not tracked and are rebuilt with `python -m streamflow_benchmark.core.data_utils --build`
 (see [docs/data.md](../docs/data.md)).
 
 | File | Content |
