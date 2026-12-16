@@ -1,101 +1,85 @@
 # CAMELS daily streamflow benchmark: Mamba-3 vs CuDNN LSTM
 
-Code for the manuscript *A controlled protocol for comparing sequence models on daily streamflow: Mamba-3 against LSTM on 671 basins*.
+Code for the manuscript *A controlled protocol for comparing sequence models on daily
+streamflow: Mamba-3 against LSTM on 671 basins*.
 
-This repository contains the training, evaluation, tuning and analysis code. It does **not** contain the CAMELS data, model checkpoints, or run outputs.
+This repository contains the data-preparation, training, tuning, evaluation, analysis and
+figure-generation code for the paper. It does **not** include the CAMELS data, model
+checkpoints or run outputs; those are rebuilt with the steps below.
 
-## Contents
+## Documentation
 
-| Path | What it is |
+- [Installation](docs/installation.md) — environment, pinned packages and HydroDL
+- [Data](docs/data.md) — CAMELS v1.2 download, checksums and the fixed split
+- [Reproducing the paper](docs/reproducing.md) — training, evaluation, statistics, tables and figures
+- [Repository layout](docs/repository_layout.md) — what lives where
+
+## Repository layout
+
+| Path | Contents |
 |---|---|
-| `src/` | training, evaluation, tuning, figures, tables and audits |
-| `scripts/` | batch runners and checks |
-| `tests/` | unit tests |
-| `recipes/` | locked recipes, HPO grids and the evaluation manifest |
-| `data/split.json` | the 15/4/15 water-year split |
-| `data/manifest.json` | checksums for the CAMELS v1.2 archive |
-| `data/gauge_ids.csv` | the 671 basin ids |
-| `data/preprocessed/attrs_order.json` | the 35 static attribute order |
-| `data/raw/layout.json` | the archive layout |
-| `data/us_states.geojson` | public state boundaries for the map |
+| `src/` | data preparation, models, training, evaluation, analysis and figures |
+| `scripts/` | aggregation helpers for seed tables and mechanism records |
+| `recipes/` | locked model recipes, HPO grids and the evaluation manifest |
+| `tests/` | unit and provenance checks |
+| `data/` | tracked split specification, gauge list and input metadata |
+| `docs/` | installation, data and reproduction documentation |
 
-## Data
+## Quick start
 
-Download CAMELS v1.2 (RAL v2.0) from the NCAR archive and use the Daymet forcing. The record spans 1980-10-01 to 2014-09-30.
+```bash
+# 1. Environment (see docs/installation.md for HydroDL)
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+pip install git+https://github.com/mhpi/hydroDL.git
 
-The split is fixed in `data/split.json` with SHA-256:
+# 2. Data: download CAMELS v1.2 and build the fixed 15/4/15 split
+python src/data_utils.py --build
+python src/data_utils.py --split
+
+# 3. Train one cell (validation scored every epoch; test split never opened)
+python src/train_val.py --model lstm --tier 1 --depth 1 --epochs 60 --seed 1 \
+    --config recipes/lstm.json
+
+# 4. Validation-only tuning driver (optional example)
+python src/hpo.py recipes/sweeps/matched.json --dry-run
+
+# 5. Evaluate the pre-registered test cells once
+python src/run_test_all.py --dry-run
+python src/run_test_all.py
+
+# 6. Paper statistics, tables and figures
+python src/stats_multiseed.py
+python src/make_tables.py
+python src/make_figures.py
+```
+
+The split is fixed by the SHA-256 digest in `data/split.json`:
 
 ```
 9efbe60e790965f203b037d7e630828f7fe36285d4c86ee5c3ddbd93ec13cc58
 ```
 
-Do not change the split definition. Running `--split` reproduces the same file. Run:
+Do not change it. `train_val.py` never reads the test slice; `eval_test.py` is the only
+entry point that may open it, and only for cells listed in `recipes/eval_manifest.json`.
 
-```bash
-python src/data_utils.py --build
-python src/data_utils.py --split
-```
+## Reproducibility and determinism
 
-`--build` downloads the CAMELS v1.2 archive and attribute tables, checks their SHA-256, extracts them, and writes the arrays. `--split` writes the pickles and the split specification. Allow about 20 GB of free disk space. The arrays and pickles are ignored by git.
-
-## Environment
-
-The reported runs used:
-
-- Python 3.13.18
-- PyTorch 2.13.0+cu130
-- CUDA 13.0
-- numpy 2.5.4
-- pandas 3.1.0
-- mamba-ssm 2.3.2.post1
-- causal-conv1d 1.7.0
-- one NVIDIA GeForce RTX 4060 Laptop GPU (8 GB)
-
-Install the Python packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-HydroDL (MHPI) is required for the CuDNN LSTM wrapper. It is not on PyPI:
-
-```bash
-pip install git+https://github.com/mhpi/hydroDL.git
-```
-
-## Protocol
-
-Three stages, one direction: train, validation (many times), test (once per registered cell).
-
-```bash
-# Train one cell and score validation every epoch.
-python src/train_val.py --model lstm --tier 1 --depth 1 --epochs 60 --seed 1 --config recipes/lstm.json
-
-# Tune on validation only. The driver calls train_val.py.
-python src/hpo.py recipes/sweeps/matched.json
-
-# Evaluate the test cells listed in recipes/eval_manifest.json.
-python src/run_test_all.py --dry-run
-python src/run_test_all.py
-```
-
-`train_val.py` never opens the test slice. `eval_test.py` is the only script that passes `allow_test=True`.
-
-## Determinism
-
-The LSTM is bitwise reproducible on one machine for a fixed seed. Mamba-3 is not, because its fused kernels are not deterministic. Report the seed count, not a single run.
-
-## Outputs
-
-`output/`, `results/`, `figures/`, `logs/` and `archive/` are ignored. They are regenerated by the code. The manuscript tables come from `src/make_tables.py` and `src/stats_multiseed.py`.
+- The LSTM is bitwise reproducible on one machine for a fixed seed.
+- Mamba-3 is not bitwise reproducible because its fused kernels are not deterministic;
+  every benchmark cell is therefore reported with its seed count (five seeds at the
+  Tier-1 closest pair, two at other configurations).
+- Runs used one NVIDIA GeForce RTX 4060 Laptop GPU (8 GB), Python 3.13, PyTorch
+  2.13.0+cu130, CUDA 13.0, `mamba-ssm` 2.3.2.post1 and `causal-conv1d` 1.7.0.
 
 ## Citation
 
-If you use this code, cite the manuscript:
+If you use this code, please cite the manuscript (see `CITATION.cff`):
 
-> Md. Shahriar. *A controlled protocol for comparing sequence models on daily streamflow: Mamba-3 against LSTM on 671 basins*. Submitted to Computers & Geosciences.
+> Md. Shahriar. *A controlled protocol for comparing sequence models on daily streamflow:
+> Mamba-3 against LSTM on 671 basins*. Submitted to Computers & Geosciences.
 
-Repository URL: https://github.com/shriar/LSTM_vs_Mamba3_StreamFlowPrediction_02
+Repository: https://github.com/shriar/LSTM_vs_Mamba3_StreamFlowPrediction_02
 
 ## License
 

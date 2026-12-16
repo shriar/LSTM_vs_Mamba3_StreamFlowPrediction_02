@@ -23,20 +23,12 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from figure_style import COLOR_LSTM, COLOR_MAMBA, COLOR_OBS, DPI_PNG, apply_house_style
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV_PATH = (
-    ROOT
-    / "Writing"
-    / "Manuscript_Rewrite"
-    / "05_LaTeX_Source"
-    / "figures"
-    / "results"
+    ROOT / "figures" / "paper"
     / "figA2_flow_duration_data.csv"
 )
-OUT_DIRS = (
-    ROOT / "experiment" / "figures" / "paper",
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results",
-)
+OUT_DIRS = (ROOT / "figures" / "paper",)
 
 
 def read_csv(path: pathlib.Path):

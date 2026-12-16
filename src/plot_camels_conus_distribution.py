@@ -2,13 +2,11 @@
 """Plot publication-quality geographic distribution of 671 CAMELS basins across CONUS.
 
 Inputs:
-  - experiment/figures/fig07_spatial_data.csv (671 basins with gauge_id, lat, lon)
-  - experiment/camels_attributes_v2.0/camels_clim.txt (climate attributes: p_mean, aridity, frac_snow)
-  - us_states.geojson (cached CONUS state boundaries)
+  - data/gauge_ids.csv (671 basins)
+  - CAMELS attribute table data/camels_attributes_v2.0/camels_clim.txt
+  - data/us_states.geojson (cached CONUS state boundaries)
 
-Outputs saved to:
-  - experiment/other figures/
-  - (and mirrored to ../Other Figures/ if present)
+Outputs are written to figures/other/.
 
 Outputs:
   1. fig02_camels_conus_distribution.png (Primary high-res study area map with aridity gradient & stats)
@@ -49,7 +47,7 @@ CLIM_PATH = DATA_DIR / "camels_attributes_v2.0" / "camels_clim.txt"
 GEOJSON_PATH = DATA_DIR / "us_states.geojson"
 OUTPUT_DIR = FIGURES_DIR / "other"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-ROOT_OTHER_DIR = PROJECT_ROOT.parent / "Other Figures"
+ROOT_OTHER_DIR = OUTPUT_DIR
 
 # Journal-grade styling
 plt.rcParams.update({

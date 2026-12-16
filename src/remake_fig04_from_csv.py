@@ -14,7 +14,7 @@ Reads the plotted-data CSV that ships beside the manuscript figure.  Only the
 standard library and matplotlib are used.  Writes both PNG and PDF to the
 paper figure directory and to the manuscript figure directory.
 
-    python experiment/src/remake_fig04_from_csv.py
+    python src/remake_fig04_from_csv.py
 """
 
 from __future__ import annotations
@@ -31,21 +31,17 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, LogLocator
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 import sys
 
-sys.path.insert(0, str(ROOT / "experiment" / "src"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from figure_style import COLOR_LSTM, COLOR_MAMBA, apply_house_style  # noqa: E402
 
 CSV_PATH = (
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source"
-    / "figures" / "results" / "fig04_param_scaling_all_layers_data.csv"
+    ROOT / "figures" / "paper" / "fig04_param_scaling_all_layers_data.csv"
 )
-OUT_DIRS = (
-    ROOT / "experiment" / "figures" / "paper",
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results",
-)
+OUT_DIRS = (ROOT / "figures" / "paper",)
 STEM = "fig04_param_scaling_all_layers"
 
 MODELS = ("LSTM", "Mamba-3")

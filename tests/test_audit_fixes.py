@@ -15,7 +15,6 @@ for extra in (ROOT / "src", ROOT / "scripts"):
 
 from config import ExperimentConfig  # noqa: E402
 from figure_source import cell_for  # noqa: E402
-from stage_figure_inputs import _legacy_exp_and_dir  # noqa: E402
 from figure_source import model_params  # noqa: E402
 
 
@@ -43,16 +42,6 @@ class CellIdentityTest(unittest.TestCase):
             self.skipTest("cell not present")
         row = pd.read_csv(path).iloc[0]
         self.assertEqual((int(row.tier), int(row.depth), int(row.seed)), (1, 1, 1))
-
-
-class StagingNameTest(unittest.TestCase):
-    def test_lstm_tier_names_match_output(self):
-        for tier, name in ((1, "200K"), (2, "500K"), (3, "1M")):
-            cell = cell_for("recipes/lstm.json", tier, 1, 1)
-            exp, tier_dir = _legacy_exp_and_dir(cell, model_params(cell))
-            self.assertEqual(exp, "LSTM")
-            self.assertTrue(tier_dir.name.startswith(f"Tier{tier}_{name}_"),
-                            msg=f"{tier}: {tier_dir.name}")
 
 
 if __name__ == "__main__":

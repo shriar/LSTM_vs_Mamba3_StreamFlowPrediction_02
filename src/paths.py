@@ -2,7 +2,7 @@
 
 Every path is absolute and independent of the working directory:
 
-    experiment/
+    <repository root>/
         src/        python modules                  <- SRC_DIR (this file)
         data/       inputs: pickles, gauge ids, CAMELS attributes
         output/     run outputs, one folder per run (seed in the name)

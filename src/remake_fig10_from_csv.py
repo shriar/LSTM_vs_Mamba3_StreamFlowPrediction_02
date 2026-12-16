@@ -10,7 +10,7 @@ Reads the two CSVs that the analysis writes, so the redraw does not need the
 CAMELS attribute files or the prediction bundles.  Run from anywhere:
 
     uv run --with pandas --with scipy --with matplotlib --with numpy \
-        python experiment/src/remake_fig10_from_csv.py
+        python src/remake_fig10_from_csv.py
 """
 
 from __future__ import annotations
@@ -22,14 +22,13 @@ import sys
 import pandas as pd
 
 SRC = pathlib.Path(__file__).resolve().parent
-ROOT = SRC.parents[1]
+ROOT = SRC.parent
 sys.path.insert(0, str(SRC))
 
 import analyze_basin_controls as controls  # noqa: E402
 
 MS_DIR = (
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source"
-    / "figures" / "results"
+    ROOT / "figures" / "paper"
 )
 STEM = "fig10_basin_controls"
 

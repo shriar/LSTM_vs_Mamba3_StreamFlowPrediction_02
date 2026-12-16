@@ -7,6 +7,7 @@ scorer and an independent reference must agree to machine precision, and the
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
@@ -20,6 +21,11 @@ import audit_kge  # noqa: E402
 
 
 class AuditKge(unittest.TestCase):
+    @unittest.skipUnless(
+        importlib.util.find_spec("hydroDL") is not None
+        and importlib.util.find_spec("torch") is not None,
+        "requires hydroDL and torch",
+    )
     def test_all_paths_match_gupta_2009(self):
         self.assertEqual(audit_kge.main(), 0)
 

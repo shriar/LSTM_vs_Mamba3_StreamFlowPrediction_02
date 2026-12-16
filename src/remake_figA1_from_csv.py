@@ -29,25 +29,12 @@ from matplotlib.ticker import FixedFormatter, FixedLocator
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from figure_style import COLOR_LSTM, COLOR_MAMBA, apply_house_style  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_CSV = (
-    ROOT
-    / "Writing"
-    / "Manuscript_Rewrite"
-    / "05_LaTeX_Source"
-    / "figures"
-    / "results"
+    ROOT / "figures" / "paper"
     / "figA1_signatures_data.csv"
 )
-OUT_DIRS = [
-    ROOT / "experiment" / "figures" / "paper",
-    ROOT
-    / "Writing"
-    / "Manuscript_Rewrite"
-    / "05_LaTeX_Source"
-    / "figures"
-    / "results",
-]
+OUT_DIRS = [ROOT / "figures" / "paper"]
 
 # metric, panel title, scale, display limits, y ticks, reference line
 PANELS = [

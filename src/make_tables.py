@@ -1,8 +1,7 @@
 """D4.5 -- generate the data-driven LaTeX table fragments.
 
-Writes body-only fragments (no caption/label, so the manuscript keeps its
-captions) into ``Writing/Environmental Modelling & Software/05_LaTeX_Source/tables/`` plus a ``_data.csv``
-beside every fragment in ``experiment/results/tables/``.
+Writes body-only fragments (no caption or label) and a companion ``_data.csv``
+into ``results/tables/``.
 
 Tables generated here:
   tab_param_matching        widths and parameters per depth x tier
@@ -28,7 +27,7 @@ if str(SRC_DIR) not in sys.path:
 from figure_source import cell_for, model_params, result_files  # noqa: E402
 from paths import PROJECT_ROOT, RESULTS_DIR  # noqa: E402
 
-OUT = PROJECT_ROOT.parent / "Writing" / "Environmental Modelling & Software" / "05_LaTeX_Source" / "tables"
+OUT = RESULTS_DIR / "tables"
 DATA = RESULTS_DIR / "tables"
 EPOCH_SECONDS = {1: (28.9, 32.9), 2: (29.1, 55.6), 3: (45.0, 186.6)}
 SEEDS = {(1, 1): [1, 2, 3, 4, 5], (1, 3): [1, 2, 3, 4, 5]}

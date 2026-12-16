@@ -16,15 +16,14 @@ from paths import FIGURES_DIR, PROJECT_ROOT  # noqa: E402
 
 apply_house_style()
 PAPER = FIGURES_DIR / "paper"
-DEFAULT_OUT = (PROJECT_ROOT.parent / "Writing" / "International Journal of Forecasting"
-               / "04_Submission_Files")
+DEFAULT_OUT = FIGURES_DIR / "graphical_abstract"
 WRITING = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUT
 WRITING.mkdir(parents=True, exist_ok=True)
 
 # The banner carries the manuscript title, so it has to change when the title does.
 # Override with a second argument when building for a package with a different title.
-TITLE = ("Choosing a sequence model for conditional daily streamflow forecasting: "
-         "a controlled comparison of Mamba-3 and LSTM across 671 basins")
+TITLE = ("A controlled protocol for comparing sequence models on daily streamflow: "
+         "Mamba-3 against LSTM on 671 basins")
 if len(sys.argv) > 2:
     TITLE = sys.argv[2]
 

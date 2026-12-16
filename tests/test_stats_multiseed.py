@@ -165,24 +165,5 @@ class SeedAveragingTest(unittest.TestCase):
         self.assertAlmostEqual(float(averaged.loc[1, "NSE"]), 0.85)
 
 
-class LegacyBlockGridTest(unittest.TestCase):
-    def test_legacy_block_grid_joins_by_id(self):
-        import sign_test_all_pairs as sap
-
-        topo = pd.read_csv(sap.TOPO_FILE, sep=";", dtype=str,
-                           usecols=["gauge_id", "gauge_lat", "gauge_lon"])
-        topo["gauge_id"] = topo["gauge_id"].str.strip().str.zfill(8)
-        # Reverse two ids so a positional join cannot coincide with the id join.
-        ids = list(topo["gauge_id"].iloc[-2:])[::-1]
-        paired = pd.DataFrame({"gauge_id": ids})
-        blocks = sap.block_grid(paired)
-        expected = paired.merge(topo, on="gauge_id", how="left")
-        for row in range(len(ids)):
-            self.assertAlmostEqual(float(blocks.loc[row, "gauge_lat"]),
-                                   float(expected.loc[row, "gauge_lat"]))
-            self.assertAlmostEqual(float(blocks.loc[row, "gauge_lon"]),
-                                   float(expected.loc[row, "gauge_lon"]))
-
-
 if __name__ == "__main__":
     unittest.main()

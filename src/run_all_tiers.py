@@ -5,7 +5,7 @@ Every run is delegated to ``src/train_val.py`` in a fresh process, so the
 training path cannot open the test pickle.  Test evaluation is a separate
 command: ``src/run_test_all.py`` -> ``src/eval_test.py``.
 
-Examples (run from ``experiment/``)::
+Examples (run from the repository root)::
 
     # all tiers, one LSTM depth and one Mamba-3 depth, seed 1
     python src/run_all_tiers.py

@@ -16,12 +16,9 @@ import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from figure_style import COLOR_BEST, COLOR_LSTM, COLOR_MAMBA, DPI_PNG, apply_house_style
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-CSV_DIR = ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results"
-OUT_DIRS = (
-    ROOT / "experiment" / "figures" / "paper",
-    CSV_DIR,
-)
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CSV_DIR = ROOT / "figures" / "paper"
+OUT_DIRS = (ROOT / "figures" / "paper",)
 
 
 def _save(fig: plt.Figure, stem: str) -> None:

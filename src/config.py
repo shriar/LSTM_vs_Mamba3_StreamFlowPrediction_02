@@ -309,7 +309,7 @@ class ExperimentConfig:
             f"_L{self.mamba_layers}"
             f"_dConv{self.mamba_d_conv}{rho_suffix}"
             # Seed is always last so the folder is self-describing; parsers
-            # (plot_figures.TIER_DIR_RE, sign_test_all_pairs.RUN_RE) treat it as
+            # (plot_figures.TIER_DIR_RE, sign_test_lstm_vs_mamba.RUN_RE) treat it as
             # an optional trailing field.
             f"_Seed{self.seed}",
         )

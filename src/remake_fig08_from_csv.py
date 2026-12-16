@@ -25,16 +25,15 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "experiment" / "src"))
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from figure_style import COLOR_LSTM, COLOR_MAMBA, apply_house_style  # noqa: E402
 
 MS_DIR = (
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source"
-    / "figures" / "results"
+    ROOT / "figures" / "paper"
 )
-PAPER_DIR = ROOT / "experiment" / "figures" / "paper"
+PAPER_DIR = ROOT / "figures" / "paper"
 STEM = "fig08_seasonal_heatmaps"
 
 SEASONS = ["Winter", "Spring", "Summer", "Autumn"]

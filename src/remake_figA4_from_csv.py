@@ -28,20 +28,12 @@ from matplotlib.ticker import MultipleLocator
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from figure_style import COLOR_LSTM, COLOR_MAMBA, DPI_PNG, apply_house_style
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSV_PATH = (
-    ROOT
-    / "Writing"
-    / "Manuscript_Rewrite"
-    / "05_LaTeX_Source"
-    / "figures"
-    / "results"
+    ROOT / "figures" / "paper"
     / "figA4_peak_events_data.csv"
 )
-OUT_DIRS = (
-    ROOT / "experiment" / "figures" / "paper",
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results",
-)
+OUT_DIRS = (ROOT / "figures" / "paper",)
 
 MODELS = ("LSTM", "Mamba")
 MODEL_COLORS = {"LSTM": COLOR_LSTM, "Mamba": COLOR_MAMBA}

@@ -18,8 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIG_DIR = ROOT / "figures" / "paper"
 CSV = FIG_DIR / "fig09_hydrographs_data.csv"
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

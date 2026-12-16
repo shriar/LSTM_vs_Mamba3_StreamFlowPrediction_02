@@ -34,14 +34,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-from paths import DATA_DIR, RESULTS_DIR
+from paths import DATA_DIR, FIGURES_DIR, RESULTS_DIR
 
-ROOT = Path(__file__).resolve().parents[2]
 BC_DIR = RESULTS_DIR / "basin_controls"
 TEST_DIR = RESULTS_DIR / "test"
 MECH_DIR = RESULTS_DIR / "mechanism"
-FIG_SRC = (ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source"
-           / "figures" / "results")
+FIG_SRC = FIGURES_DIR / "paper"
 
 ROWS: list[dict] = []
 

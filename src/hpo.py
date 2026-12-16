@@ -6,7 +6,7 @@ own run folder, and aggregates the validation scores.  It cannot open the test
 slice: there is no ``allow_test`` path here, and it refuses a trial folder that
 already contains a test artefact.
 
-Usage (run from ``experiment/``)::
+Usage (run from the repository root)::
 
     python src/hpo.py recipes/sweeps/matched.json --dry-run
     python src/hpo.py recipes/sweeps/matched.json --models lstm

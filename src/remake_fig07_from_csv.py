@@ -12,7 +12,7 @@ standard library, numpy, and matplotlib are used (no pandas).  Writes both
 PNG and PDF to the paper figure directory and to the manuscript figure
 directory.
 
-    python experiment/src/remake_fig07_from_csv.py
+    python src/remake_fig07_from_csv.py
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "experiment" / "src"))
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from figure_style import (  # noqa: E402
     COLOR_LSTM,
@@ -38,13 +38,9 @@ from figure_style import (  # noqa: E402
 )
 
 CSV_PATH = (
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source"
-    / "figures" / "results" / "fig07_spatial_data.csv"
+    ROOT / "figures" / "paper" / "fig07_spatial_data.csv"
 )
-OUT_DIRS = (
-    ROOT / "experiment" / "figures" / "paper",
-    ROOT / "Writing" / "Manuscript_Rewrite" / "05_LaTeX_Source" / "figures" / "results",
-)
+OUT_DIRS = (ROOT / "figures" / "paper",)
 STEM = "fig07_spatial"
 
 # Same drawing constants as plot_figures.figure6_spatial.

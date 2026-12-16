@@ -1,6 +1,6 @@
 """B2c acceptance tests: the training path cannot reach the test slice.
 
-Run from ``experiment/``:
+Run from the repository root:
 
     python -m unittest discover -s tests -v
 """
